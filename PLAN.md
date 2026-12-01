@@ -175,7 +175,7 @@ Rules:
 3. Quota (issued today < user quota). If it's used up and today's used ticket is still valid, point to it for inspection.
 4. Global cap, card `canGenerate`, trips > `reserve_trips`.
 5. Under the lock: generate → identify the new code against the snapshot → record it. On an ambiguous failure, look for the new code in the list rather than retrying.
-6. Send the protected photo with a caption (label, valid until, quota) and [🔄 Refresh].
+6. Send the photo with a caption (label, valid until, quota) and [🔄 Refresh].
 
 ### The single ticket message (TicketView)
 | Event | Action |
@@ -293,7 +293,7 @@ The real API's paths and shapes, with strict envelope checks (X-Client-Auth plac
 
 - The token is AES-256-GCM encrypted at rest, never logged, masked in the UI; token-shaped messages are deleted (D16). Accepted trade-off: entry passes through Telegram.
 - `X-Client-Auth` lives only in `.env` (D25).
-- QR messages use `protect_content`; exports never include QR payloads; only the matched station and mode are stored from the feed.
+- QR messages are not protected (`protect_content` off) so the owner can screenshot and forward them; exports never include QR payloads; only the matched station and mode are stored from the feed.
 - Every admin action is audited.
 
 ---

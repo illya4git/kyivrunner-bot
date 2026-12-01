@@ -145,14 +145,14 @@ describe('TicketService', () => {
 });
 
 describe('bot: /qr and the single ticket message', () => {
-  it('sends a protected QR photo once, then replies to it on repeat requests', async () => {
+  it('sends an unprotected QR photo once, then replies to it on repeat requests', async () => {
     const s = await setup();
     const u = s.user(5);
     await s.text(u, '/qr');
     let batch = s.take();
     const photos = s.photosTo(5, batch);
     expect(photos).toHaveLength(1);
-    expect(photos[0]!.payload).toMatchObject({ protect_content: true });
+    expect(photos[0]!.payload).not.toHaveProperty('protect_content');
     expect(String(photos[0]!.payload.caption)).toContain('Today: 1/2');
     expect(JSON.stringify(photos[0]!.payload.reply_markup)).toContain('tk:r:');
     const photoId = s.tickets.history(5)[0]!.messageId;

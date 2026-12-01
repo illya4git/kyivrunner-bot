@@ -103,7 +103,6 @@ export class TicketView implements TicketPresenter {
     const { caption, reply_markup } = this.present(t, ticket, { quota, resent });
     const msg = await this.api.sendPhoto(user.tgId, new InputFile(await renderQr(ticket.code), 'ticket.png'), {
       caption,
-      protect_content: true,
       ...(reply_markup ? { reply_markup } : {}),
     });
     this.tickets.setMessage(ticket.id, msg.chat.id, msg.message_id, resent);

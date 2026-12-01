@@ -141,8 +141,8 @@ it. `/credentials check` re-tests the stored token.
 - The access token is encrypted with AES-256-GCM. It's never logged, masked in the UI, and every
   message that looks like a token is deleted, whoever sent it. Bot chats aren't end-to-end
   encrypted, so the token does pass through Telegram when entered.
-- QR messages are sent with forwarding and saving disabled. A leaked code is worth at most one
-  trip on one day.
+- QR messages can be forwarded and screenshotted, so codes can be passed on. A leaked code is
+  worth at most one trip on one day.
 - Only the matched station and transport mode are stored from the trip feed, never the raw feed
   (it can contain personal data). Exports never include QR payloads.
 - Every admin action is in the audit log. `ADMIN_IDS` admins can't be demoted from inside the bot.
